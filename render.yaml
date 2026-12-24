@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: chatgram-backend
+    runtime: node
+    plan: free
+    buildCommand: echo "No build needed (zero dependencies)"
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: TOKEN_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: ./data/chatgram-db.json
+    # WARNING: Render free web services have an EPHEMERAL disk.
+    # Users/posts will reset on redeploy/restart-sleep cycles that wipe the filesystem.
+    # For permanent data: add a Render persistent disk (paid) and set
+    # DB_PATH to the disk mount path, or migrate to Postgres/Supabase (see README).

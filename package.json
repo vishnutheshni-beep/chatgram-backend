@@ -1,0 +1,1 @@
+{"description":"Chatgram real multi-user backend (zero dependencies, Node.js)","engines":{"node":">=18"},"name":"chatgram-backend","private":true,"scripts":{"start":"node server.mjs","test":"node test/test.mjs"},"type":"module","version":"1.0.0"}
